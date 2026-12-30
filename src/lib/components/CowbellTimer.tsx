@@ -26,10 +26,11 @@ export function CowbellTimer({
   onRing,
   className = "",
 }: CowbellTimerProps) {
-  const [ringKey, setRingKey] = useState(0);
+  const [isRinging, setIsRinging] = useState(false);
 
   const handleClick = () => {
-    setRingKey((k) => k + 1);
+    setIsRinging(false);
+    window.requestAnimationFrame(() => setIsRinging(true));
     playCowbellSound(muted, false);
     onRing?.();
   };
@@ -50,13 +51,13 @@ export function CowbellTimer({
 
   return (
     <button
-      key={ringKey > 0 ? `ring-${ringKey}` : "idle"}
       type="button"
       onClick={handleClick}
+      onAnimationEnd={() => setIsRinging(false)}
       className={`relative w-16 h-18 shrink-0 flex flex-col items-center justify-start select-none cursor-pointer focus:outline-none hover:scale-105 transition-transform ${
         urgent
           ? "ob-animate-cowbell-urgent"
-          : ringKey > 0
+          : isRinging
             ? "ob-animate-cowbell-ring"
             : "ob-animate-cowbell"
       } ${className}`}

@@ -118,19 +118,20 @@
     inset 0 -2px 4px rgba(7, 20, 34, 0.45),
     0 2px 8px rgba(14, 42, 69, 0.28);
   transition:
-    transform 0.22s var(--ob-ease-spring),
+    transform 0.2s var(--ob-ease-spring),
     box-shadow 0.2s ease,
-    filter 0.2s ease;
+    background-color 0.2s ease;
+  will-change: transform;
 }
 .ob-ceramic-btn:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
+  background: linear-gradient(180deg, #245d90 0%, #194770 52%, #123456 100%);
+  transform: translate3d(0, -1px, 0);
   box-shadow:
     inset 0 1px 2px rgba(255, 245, 214, 0.45),
     0 4px 14px rgba(21, 59, 94, 0.34);
 }
 .ob-ceramic-btn:active {
-  transform: translateY(1px) scale(0.975);
+  transform: translate3d(0, 1px, 0) scale(0.975);
 }
 
 .ob-btn-tactile {
@@ -168,17 +169,21 @@
   50% { transform: rotate(0.8deg); }
 }
 @keyframes obSceneBloom {
-  0% { opacity: 0; transform: translateY(8px) scale(0.985); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+  0% { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.988); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes obCardEnter {
-  0% { opacity: 0; transform: translateY(14px) scale(0.985); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+  0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.99); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes obStageSwap {
+  0% { opacity: 0; transform: translate3d(0, 10px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes obBadgeReveal {
-  0% { transform: scale(0.6) rotate(-7deg) translateY(6px); opacity: 0; }
-  60% { transform: scale(1.08) rotate(2deg) translateY(-2px); opacity: 1; }
-  100% { transform: scale(1) rotate(0deg) translateY(0); opacity: 1; }
+  0% { transform: translate3d(0, 6px, 0) scale(0.68) rotate(-6deg); opacity: 0; }
+  62% { transform: translate3d(0, -2px, 0) scale(1.07) rotate(1.5deg); opacity: 1; }
+  100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); opacity: 1; }
 }
 @keyframes obCloudDrift {
   0%, 100% { transform: translateX(0px); }
@@ -206,13 +211,20 @@
   animation: obMaibaumSway 5.5s ease-in-out infinite;
 }
 .ob-animate-scene-bloom {
-  animation: obSceneBloom 0.62s var(--ob-ease-emphasized) forwards;
+  animation: obSceneBloom 0.56s var(--ob-ease-emphasized) both;
+  will-change: transform, opacity;
+}
+.ob-animate-stage-swap {
+  animation: obStageSwap 0.32s var(--ob-ease-emphasized) both;
+  will-change: transform, opacity;
 }
 .ob-animate-card-enter {
-  animation: obCardEnter 0.36s var(--ob-ease-emphasized) forwards;
+  animation: obCardEnter 0.34s var(--ob-ease-emphasized) both;
+  will-change: transform, opacity;
 }
 .ob-animate-badge-reveal {
-  animation: obBadgeReveal 0.54s var(--ob-ease-spring) forwards;
+  animation: obBadgeReveal 0.5s var(--ob-ease-spring) both;
+  will-change: transform, opacity;
 }
 .ob-animate-cloud {
   animation: obCloudDrift 22s ease-in-out infinite;
