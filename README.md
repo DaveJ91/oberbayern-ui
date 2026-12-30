@@ -16,6 +16,8 @@
 
 ---
 
+![OberbayernUI — Hero & Wildlife Plates](docs/screenshots/oberbayern-ui-hero.png)
+
 ## Philosophy
 
 **OberbayernUI** captures the sunlit warmth, craft, and calm airiness of Upper Bavaria (*Oberbayern*) and the Bavarian Alps — pairing **Heinrich Berann** hand-painted alpine panoramas with **Bad Tölz *Lüftlmalerei*** Rococo scrollwork, heavyweight cotton-rag parchment (`#FFFDF8`), warm editorial serifs (`Fraunces`), organic 4-sided watercolor edge fades (zero hard rectangular borders), and authentic Web Audio brass cowbell (*Kuhglocke*) micro-interactions.
