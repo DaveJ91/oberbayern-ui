@@ -225,7 +225,7 @@ export default function ShowcaseApp() {
               <img
                 src={asset("/art/hero-berann-panorama.jpg")}
                 alt="Heinrich Berann-style Oberbayern Alpine Panorama"
-                className="w-full h-full object-cover object-center transition-transform duration-1000 hover:scale-[1.02]"
+                className="w-full h-full object-cover object-center ob-animate-panorama-breathe"
               />
               <svg
                 viewBox="0 0 800 180"
@@ -261,12 +261,16 @@ export default function ShowcaseApp() {
                 </p>
               </div>
 
-              <img
-                src={asset("/art/ui/flowers-cluster.webp")}
-                alt=""
+              <div
                 aria-hidden="true"
-                className="pointer-events-none select-none absolute -bottom-3 right-3 sm:right-5 w-32 sm:w-44 h-auto drop-shadow-md z-20"
-              />
+                className="pointer-events-none select-none absolute -bottom-3 right-3 sm:right-5 w-32 sm:w-44 z-20"
+              >
+                <img
+                  src={asset("/art/ui/flowers-cluster.webp")}
+                  alt=""
+                  className="w-full h-auto drop-shadow-md ob-animate-flower-breeze"
+                />
+              </div>
             </div>
 
             <div className="relative p-5 sm:p-6 overflow-hidden rounded-b-[14px] space-y-5">
@@ -334,7 +338,8 @@ export default function ShowcaseApp() {
                       <img
                         src={asset(w.src)}
                         alt={w.name}
-                        className="w-12 h-12 object-contain"
+                        className="w-12 h-12 object-contain ob-animate-wildlife-idle"
+                        style={{ animationDelay: `${w.level * 0.45}s` }}
                       />
                       <span
                         className="ob-serif text-[11px] font-bold mt-1"

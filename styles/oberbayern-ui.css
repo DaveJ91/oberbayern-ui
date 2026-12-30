@@ -210,6 +210,54 @@
   transform-origin: 50% 100%;
   animation: obMaibaumSway 5.5s ease-in-out infinite;
 }
+@keyframes obFlowerBreeze {
+  0%, 100% { transform: rotate(-1.3deg) skewX(-0.8deg) translate3d(0, 0, 0); }
+  28% { transform: rotate(1.15deg) skewX(0.75deg) translate3d(1.5px, -0.5px, 0); }
+  55% { transform: rotate(-0.55deg) skewX(-0.3deg) translate3d(-0.6px, 0, 0); }
+  78% { transform: rotate(0.95deg) skewX(0.6deg) translate3d(1px, -0.4px, 0); }
+}
+@keyframes obMeadowBreeze {
+  0%, 100% { transform: scale(1.004) translate3d(0, 0, 0) skewX(0deg); }
+  33% { transform: scale(1.014, 1.008) translate3d(2px, -1px, 0) skewX(0.42deg); }
+  66% { transform: scale(1.01, 1.005) translate3d(-1.5px, -0.5px, 0) skewX(-0.32deg); }
+}
+@keyframes obEdelweissBreathe {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(1.6deg) scale(1.02); }
+}
+@keyframes obPanoramaBreathe {
+  0%, 100% { transform: scale(1.02) translate3d(0, 0, 0); }
+  50% { transform: scale(1.055) translate3d(-8px, -4px, 0); }
+}
+@keyframes obWildlifeIdle {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -2.5px, 0) rotate(1.1deg); }
+}
+
+.ob-animate-flower-breeze {
+  transform-origin: 50% 92%;
+  animation: obFlowerBreeze 6.4s ease-in-out infinite;
+  will-change: transform;
+}
+.ob-animate-meadow-breeze {
+  transform-origin: 50% 100%;
+  animation: obMeadowBreeze 11.5s ease-in-out infinite;
+  will-change: transform;
+}
+.ob-animate-edelweiss-breathe {
+  transform-origin: 26px 26px;
+  animation: obEdelweissBreathe 7.2s ease-in-out infinite;
+  will-change: transform;
+}
+.ob-animate-panorama-breathe {
+  animation: obPanoramaBreathe 24s ease-in-out infinite;
+  will-change: transform;
+}
+.ob-animate-wildlife-idle {
+  animation: obWildlifeIdle 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
 .ob-animate-scene-bloom {
   animation: obSceneBloom 0.56s var(--ob-ease-emphasized) both;
   will-change: transform, opacity;
@@ -242,7 +290,12 @@
   .ob-animate-card-enter,
   .ob-animate-badge-reveal,
   .ob-animate-cloud,
-  .ob-animate-eagle {
+  .ob-animate-eagle,
+  .ob-animate-flower-breeze,
+  .ob-animate-meadow-breeze,
+  .ob-animate-edelweiss-breathe,
+  .ob-animate-panorama-breathe,
+  .ob-animate-wildlife-idle {
     animation: none !important;
   }
   .ob-ceramic-btn:hover,

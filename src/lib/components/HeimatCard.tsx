@@ -78,12 +78,16 @@ export function HeimatCard({
         )}
 
         {flowersSrc && (
-          <img
-            src={flowersSrc}
-            alt=""
+          <div
             aria-hidden="true"
-            className="pointer-events-none select-none absolute -bottom-5 left-1/2 -translate-x-1/2 z-30 w-40 sm:w-52 h-auto drop-shadow-md"
-          />
+            className="pointer-events-none select-none absolute -bottom-5 left-1/2 -translate-x-1/2 z-30 w-40 sm:w-52"
+          >
+            <img
+              src={flowersSrc}
+              alt=""
+              className="w-full h-auto drop-shadow-md ob-animate-flower-breeze"
+            />
+          </div>
         )}
       </section>
     </div>

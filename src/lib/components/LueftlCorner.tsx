@@ -68,28 +68,30 @@ export function LueftlCorner({
       />
       <path d="M26 26 Q38 30 43 41 Q31 38 26 26 Z" fill="#2C6B43" />
       <path d="M28 24 Q42 20 50 26 Q38 29 28 24 Z" fill="#4E8A44" />
-      <g transform="translate(26 26)">
-        {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
-          <ellipse
-            key={deg}
+      <g className="ob-animate-edelweiss-breathe">
+        <g transform="translate(26 26)">
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+            <ellipse
+              key={deg}
+              cx="0"
+              cy="-6.5"
+              rx="2.3"
+              ry="5.2"
+              fill="#FFFDF8"
+              stroke="#9E9480"
+              strokeWidth="0.7"
+              transform={`rotate(${deg})`}
+            />
+          ))}
+          <circle
             cx="0"
-            cy="-6.5"
-            rx="2.3"
-            ry="5.2"
-            fill="#FFFDF8"
-            stroke="#9E9480"
-            strokeWidth="0.7"
-            transform={`rotate(${deg})`}
+            cy="0"
+            r="3.1"
+            fill="#E6B234"
+            stroke="#9A6814"
+            strokeWidth="0.8"
           />
-        ))}
-        <circle
-          cx="0"
-          cy="0"
-          r="3.1"
-          fill="#E6B234"
-          stroke="#9A6814"
-          strokeWidth="0.8"
-        />
+        </g>
       </g>
       <path
         d="M44 21 L51 17 L48 25 Z"

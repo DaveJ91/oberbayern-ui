@@ -72,28 +72,30 @@ function CartoucheEndFlourish({ flipX = false }: { flipX?: boolean }) {
         strokeWidth="0.7"
         transform="rotate(24 14 60)"
       />
-      <g transform="translate(15 42)">
-        {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
-          <ellipse
-            key={deg}
+      <g className="ob-animate-edelweiss-breathe" style={{ transformOrigin: "15px 42px" }}>
+        <g transform="translate(15 42)">
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+            <ellipse
+              key={deg}
+              cx="0"
+              cy="-6.2"
+              rx="2.1"
+              ry="5"
+              fill="#FFFDF8"
+              stroke="#9B917E"
+              strokeWidth="0.7"
+              transform={`rotate(${deg})`}
+            />
+          ))}
+          <circle
             cx="0"
-            cy="-6.2"
-            rx="2.1"
-            ry="5"
-            fill="#FFFDF8"
-            stroke="#9B917E"
+            cy="0"
+            r="2.9"
+            fill="#E6B234"
+            stroke="#9A6814"
             strokeWidth="0.7"
-            transform={`rotate(${deg})`}
           />
-        ))}
-        <circle
-          cx="0"
-          cy="0"
-          r="2.9"
-          fill="#E6B234"
-          stroke="#9A6814"
-          strokeWidth="0.7"
-        />
+        </g>
       </g>
     </svg>
   );

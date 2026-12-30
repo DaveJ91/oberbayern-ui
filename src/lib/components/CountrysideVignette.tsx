@@ -29,7 +29,7 @@ export function CountrysideVignette({
           src={src}
           alt={alt}
           aria-hidden={!alt}
-          className={`w-full h-auto ${maxHeightClass} object-contain object-bottom block mx-auto ob-watercolor-mask`}
+          className={`w-full h-auto ${maxHeightClass} object-contain object-bottom block mx-auto ob-watercolor-mask ob-animate-meadow-breeze`}
         />
         <div
           aria-hidden="true"
