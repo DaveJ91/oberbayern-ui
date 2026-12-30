@@ -48,12 +48,9 @@ export function AlpinePrompt() {
   const [answer, setAnswer] = useState("");
   return (
     <HeimatCard
-      maibaumSrc="/art/ui/maibaum.webp"
-      cowSrc="/art/ui/peeking-cow.webp"
       flowersSrc="/art/ui/flowers-cluster.webp"
       sceneSrc="/art/ui/scene-lakes.webp"
       sceneCaption="Oberbayern-See & Bootshaus"
-      onCowClick={() => playCowbellSound()}
     >
       <div className="flex items-start justify-between gap-4">
         <h2 className="ob-serif text-2xl font-bold text-[#153B5E]">
@@ -90,7 +87,6 @@ export default function ShowcaseApp() {
   const [cartoucheValue, setCartoucheValue] = useState("Tegernsee");
   const [selectedSceneIdx, setSelectedSceneIdx] = useState(0);
   const [bellMode, setBellMode] = useState<"normal" | "urgent" | "relaxed">("normal");
-  const [cowBounced, setCowBounced] = useState(false);
   const [horizonStep, setHorizonStep] = useState(3);
   const [modalOpen, setModalOpen] = useState(false);
   const [bouncedBadge, setBouncedBadge] = useState<string | null>(null);
@@ -113,13 +109,6 @@ export default function ShowcaseApp() {
     setCopiedKey(key);
     notify(`Copied ${label}`);
     window.setTimeout(() => setCopiedKey(null), 1800);
-  };
-
-  const handleCowClick = () => {
-    setCowBounced(false);
-    window.requestAnimationFrame(() => setCowBounced(true));
-    playCowbellSound(muted, false);
-    notify("🔔 Kling-Klang! Greetings from Oberbayern! 🐄");
   };
 
   return (
@@ -146,7 +135,7 @@ export default function ShowcaseApp() {
 
       {/* Sticky Cotton-Paper Header with Bad Tölz Lüftlmalerei Crest */}
       <header className="sticky top-0 z-40 bg-[#FFFDF8]/95 backdrop-blur-md border-b border-[#D8CCB6]">
-        <div className="max-w-4xl mx-auto px-4 h-[72px] sm:h-[78px] flex items-center justify-between gap-3">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-[72px] sm:h-[78px] flex items-center justify-between gap-3">
           <a
             href="#top"
             className="flex items-center gap-2.5 group min-w-0 py-1"
@@ -226,25 +215,13 @@ export default function ShowcaseApp() {
 
       <main
         id="top"
-        className="relative z-10 flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12 sm:space-y-14"
+        className="relative z-10 flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12 sm:space-y-14"
       >
         {/* ============================================================
             HERO — HEINRICH BERANN ALPINE PANORAMA SHOWCASE
            ============================================================ */}
-        <div className="relative ob-animate-card-enter">
-          <div
-            className="hidden lg:block pointer-events-none absolute -left-[96px] top-6 z-20 w-[106px]"
-            aria-hidden="true"
-          >
-            <img
-              src={asset("/art/ui/maibaum.webp")}
-              alt=""
-              className="w-full h-auto max-h-[385px] object-contain drop-shadow-md ob-animate-maibaum"
-            />
-          </div>
-
-          <section className="rounded-2xl overflow-visible border-2 border-[#C8B99D] ob-heimat-paper shadow-[0_14px_38px_rgba(21,59,94,0.1)] relative">
-            <div className="relative aspect-[16/8.6] sm:aspect-[16/7.4] w-full overflow-hidden rounded-t-[14px] bg-[#153B5E]">
+        <section className="ob-animate-card-enter rounded-2xl overflow-visible border-2 border-[#C8B99D] ob-heimat-paper shadow-[0_14px_38px_rgba(21,59,94,0.1)] relative">
+            <div className="relative aspect-[16/8.2] sm:aspect-[16/6.8] w-full overflow-hidden rounded-t-[14px] bg-[#153B5E]">
               <img
                 src={asset("/art/hero-berann-panorama.jpg")}
                 alt="Heinrich Berann-style Oberbayern Alpine Panorama"
@@ -291,22 +268,6 @@ export default function ShowcaseApp() {
                 className="pointer-events-none select-none absolute -bottom-3 right-3 sm:right-5 w-32 sm:w-44 h-auto drop-shadow-md z-20"
               />
             </div>
-
-            <button
-              type="button"
-              onClick={handleCowClick}
-              className={`hidden sm:block absolute -right-7 top-[46%] z-30 w-22 h-22 cursor-pointer transition-transform hover:scale-110 hover:-rotate-3 focus:outline-none ${
-                cowBounced ? "ob-animate-badge-reveal" : ""
-              }`}
-              title="🔔 Kling-Klang! Click me!"
-              aria-label="Interactive Bavarian cow mascot"
-            >
-              <img
-                src={asset("/art/ui/peeking-cow.webp")}
-                alt=""
-                className="w-full h-full object-contain drop-shadow-md scale-x-[-1]"
-              />
-            </button>
 
             <div className="relative p-5 sm:p-6 overflow-hidden rounded-b-[14px] space-y-5">
               <div className="pointer-events-none absolute bottom-0 left-0 opacity-60">
@@ -388,7 +349,6 @@ export default function ShowcaseApp() {
               </div>
             </div>
           </section>
-        </div>
 
         {/* ============================================================
             SECTION 1 — COLOR & COTTON-PAPER TEXTURE TOKENS
@@ -557,14 +517,10 @@ export default function ShowcaseApp() {
           {/* Live Flagship HeimatCard */}
           <div className="pb-6">
             <HeimatCard
-              maibaumSrc={asset("/art/ui/maibaum.webp")}
-              cowSrc={asset("/art/ui/peeking-cow.webp")}
               flowersSrc={asset("/art/ui/flowers-cluster.webp")}
               sceneSrc={asset(activeScene.src)}
               sceneAlt={activeScene.labelEn}
               sceneCaption={activeScene.labelDe}
-              onCowClick={handleCowClick}
-              cowBounced={cowBounced}
             >
               <div className="space-y-6">
                 <div className="flex items-start justify-between gap-4">
@@ -601,7 +557,7 @@ export default function ShowcaseApp() {
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5D6B78] px-1 sm:px-3">
                   <span>{activeScene.subject}</span>
                   <span className="text-[#9A562E] font-medium">
-                    Try clicking the cowbell or peeking cow!
+                    Try clicking the hanging brass cowbell!
                   </span>
                 </div>
               </div>

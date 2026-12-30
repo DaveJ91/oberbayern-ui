@@ -62,12 +62,9 @@ export function AlpinePrompt() {
 
   return (
     <HeimatCard
-      maibaumSrc="/art/ui/maibaum.webp"
-      cowSrc="/art/ui/peeking-cow.webp"
       flowersSrc="/art/ui/flowers-cluster.webp"
       sceneSrc="/art/ui/scene-lakes.webp"
       sceneCaption="Oberbayern-See & Bootshaus"
-      onCowClick={() => playCowbellSound()}
     >
       <div className="flex items-start justify-between gap-4">
         <h2 className="ob-serif text-2xl font-bold text-[#153B5E]">
@@ -107,7 +104,7 @@ export function AlpinePrompt() {
 
 | Export | Description |
 |---|---|
-| `HeimatCard` | Flagship cotton-paper card with 4 Bad Tölz *Lüftlmalerei* corners, optional desktop *Maibaum*, clickable peeking cow, 4-side-faded countryside vignette, and blooming alpine flowers |
+| `HeimatCard` | Flagship wide cotton-paper card with 4 Bad Tölz *Lüftlmalerei* corners, 4-side-faded countryside vignette, and blooming alpine flowers |
 | `LueftlCartoucheInput` | Bad Tölz *Lüftlmalerei* cobalt-and-gold double-hairline pill input with symmetrical edelweiss end-flourishes and ceramic Royal Bavarian Navy `"Prüfen →"` Submit button |
 | `CountrysideVignette` | Organic 4-sided watercolor edge-faded scenery display with `.ob-animate-scene-bloom` entrance and optional italic postcard caption |
 | `CowbellTimer` | Swinging hammered-brass *Kuhglocke* countdown timer (normal, urgent, and *Gemütlich* modes) — click to ring |
