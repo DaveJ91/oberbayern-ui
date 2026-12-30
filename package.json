@@ -1,0 +1,68 @@
+{
+  "name": "oberbayern-ui",
+  "version": "1.0.0",
+  "description": "Heinrich Berann Alpine Panorama & Bad Tölz Lüftlmalerei Design Language and React Component Library",
+  "license": "MIT",
+  "homepage": "https://davej91.github.io/oberbayern-ui/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DaveJ91/oberbayern-ui.git"
+  },
+  "keywords": [
+    "design-system",
+    "react",
+    "tailwindcss",
+    "bavaria",
+    "oberbayern",
+    "alps",
+    "lueftlmalerei",
+    "berann",
+    "ui-components"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./tokens.css": "./styles/oberbayern-ui.css",
+    "./styles": "./styles/oberbayern-ui.css"
+  },
+  "files": [
+    "dist",
+    "styles",
+    "public/art",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "lucide-react": ">=0.400.0",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "next dev --port 3001",
+    "build:lib": "tsup src/lib/index.ts --tsconfig tsconfig.lib.json --format esm,cjs --dts --external react --external react-dom --external lucide-react --out-dir dist",
+    "build": "npm run build:lib && next build",
+    "prepare": "npm run build:lib",
+    "test": "tsx --test src/lib/tokens.test.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "next": "^15.3.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.8",
+    "@types/node": "^22.15.29",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "tailwindcss": "^4.1.8",
+    "tsup": "^8.5.0",
+    "tsx": "^4.23.18",
+    "typescript": "^5.8.3"
+  }
+}

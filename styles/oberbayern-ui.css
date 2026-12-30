@@ -1,0 +1,242 @@
+/* ==========================================================================
+   OberbayernUI — Heinrich Berann Alpine Panorama & Bad Tölz Lüftlmalerei
+   Design Language Tokens, Surfaces, Cotton-Paper Grain & Motion Primitives
+   ========================================================================== */
+
+:root {
+  /* Core Alpine Mineral Palette */
+  --ob-navy: #153b5e;          /* Royal Alpine Navy — primary anchors & headers */
+  --ob-cobalt: #2b74a8;        /* Bad Tölz Lüftlmalerei Cobalt */
+  --ob-lake: #1f8fa6;          /* Oberbayern Lake Teal (Tegernsee / Königssee) */
+  --ob-spruce: #2c6b43;        /* Bavarian Bergwald Spruce Green */
+  --ob-meadow: #5c913b;        /* Sunlit Alm Meadow Green */
+  --ob-gold: #d4962a;          /* Antique Summit Cross & Brass Cowbell Gold */
+  --ob-gold-bright: #ffd86b;   /* Sunlit Gipfel Highlight Gold */
+  --ob-timber: #9a562e;        /* Sun-weathered Bauernhof Larch Timber */
+  --ob-crimson: #b83b3b;       /* Geranium & Alpine Trail Blaze Crimson */
+
+  /* Warm Parchment & Cotton-Paper Surfaces */
+  --ob-linen: #f5f0e6;         /* Canvas Base — Warm Berann Linen */
+  --ob-paper: #fffdf8;         /* Primary Card Surface — Cotton Watercolor Paper */
+  --ob-slab: #f2ebd9;          /* Elevated Tonal Slab — Aged Parchment */
+  --ob-slab-soft: #f6f1e4;     /* Quiet Tonal Container */
+  --ob-border: #d8ccb6;        /* Whisper Hairline */
+  --ob-border-frame: #c8b99d;  /* Card Outer Antique-Linen Frame */
+  --ob-ink: #162c42;           /* Deep Prussian Ink */
+  --ob-muted: #5d6b78;         /* Alpine Slate Secondary Ink */
+
+  /* Typography */
+  --ob-font-serif: "Fraunces", Georgia, serif;
+  --ob-font-display: "DM Sans", system-ui, -apple-system, sans-serif;
+  --ob-font-sans: "Roboto", system-ui, -apple-system, sans-serif;
+  --ob-font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Motion Curves (Material 3 Alpine Decelerate & Spring) */
+  --ob-ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ob-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Typography Utilities */
+.ob-serif {
+  font-family: var(--ob-font-serif);
+}
+.ob-display {
+  font-family: var(--ob-font-display);
+}
+.ob-mono {
+  font-family: var(--ob-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bavarian Rauten Linen Canvas Surface */
+.ob-rauten-canvas {
+  background-color: var(--ob-linen);
+  background-image:
+    radial-gradient(ellipse at top, rgba(43, 116, 168, 0.08), transparent 55%),
+    linear-gradient(118deg, rgba(21, 59, 94, 0.035) 25%, transparent 25%),
+    linear-gradient(298deg, rgba(21, 59, 94, 0.035) 25%, transparent 25%),
+    linear-gradient(62deg, rgba(154, 86, 46, 0.025) 25%, transparent 25%),
+    linear-gradient(242deg, rgba(154, 86, 46, 0.025) 25%, transparent 25%);
+  background-size: 100% 100%, 42px 42px, 42px 42px, 42px 42px, 42px 42px;
+}
+
+/* Heavyweight Cotton-Rag Watercolor Paper Grain Texture */
+.ob-heimat-paper {
+  background-color: var(--ob-paper);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.72), transparent 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Seamless 4-Sided Organic Watercolor Fade into #FFFDF8 Cotton Paper */
+.ob-watercolor-mask {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 84%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Bad Tölz Lüftlmalerei Painted Cartouche Input Bar */
+.ob-cartouche-bar {
+  position: relative;
+  border-radius: 9999px;
+  padding: 4px;
+  background: linear-gradient(180deg, #5d8cb8 0%, #3b6f9f 55%, #2b5882 100%);
+  box-shadow:
+    0 2px 10px rgba(21, 59, 94, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+  transition:
+    box-shadow 0.28s var(--ob-ease-emphasized),
+    transform 0.28s var(--ob-ease-emphasized);
+}
+.ob-cartouche-bar:focus-within {
+  box-shadow:
+    0 0 0 4px rgba(212, 150, 42, 0.22),
+    0 6px 20px rgba(21, 59, 94, 0.16);
+}
+.ob-cartouche-inner {
+  position: relative;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #fffefb 0%, #fbf7ee 100%);
+  border: 1.5px solid #c9a456;
+  box-shadow:
+    inset 0 2px 5px rgba(21, 59, 94, 0.06),
+    0 0 0 2px var(--ob-paper);
+}
+
+/* Ceramic Royal Bavarian Navy Gold-Rimmed Button */
+.ob-ceramic-btn {
+  background: linear-gradient(180deg, #1d4e7a 0%, #153b5e 52%, #0e2a45 100%);
+  border: 2px solid #c9a456;
+  color: var(--ob-paper);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 245, 214, 0.35),
+    inset 0 -2px 4px rgba(7, 20, 34, 0.45),
+    0 2px 8px rgba(14, 42, 69, 0.28);
+  transition:
+    transform 0.22s var(--ob-ease-spring),
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+.ob-ceramic-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 245, 214, 0.45),
+    0 4px 14px rgba(21, 59, 94, 0.34);
+}
+.ob-ceramic-btn:active {
+  transform: translateY(1px) scale(0.975);
+}
+
+.ob-btn-tactile {
+  transition:
+    transform 0.18s var(--ob-ease-spring),
+    background-color 0.15s ease,
+    box-shadow 0.18s ease;
+}
+.ob-btn-tactile:hover {
+  transform: translateY(-1px);
+}
+.ob-btn-tactile:active {
+  transform: translateY(1px) scale(0.975);
+}
+
+/* Alpine Motion Keyframes */
+@keyframes obCowbellSwing {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes obCowbellRing {
+  0% { transform: rotate(0deg) scale(1); }
+  15% { transform: rotate(-16deg) scale(1.08); }
+  35% { transform: rotate(15deg) scale(1.06); }
+  55% { transform: rotate(-10deg) scale(1.03); }
+  75% { transform: rotate(7deg) scale(1.01); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+@keyframes obCowbellUrgent {
+  0%, 100% { transform: rotate(-11deg); }
+  50% { transform: rotate(11deg); }
+}
+@keyframes obMaibaumSway {
+  0%, 100% { transform: rotate(-0.8deg); }
+  50% { transform: rotate(0.8deg); }
+}
+@keyframes obSceneBloom {
+  0% { opacity: 0; transform: translateY(8px) scale(0.985); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes obCardEnter {
+  0% { opacity: 0; transform: translateY(14px) scale(0.985); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes obBadgeReveal {
+  0% { transform: scale(0.6) rotate(-7deg) translateY(6px); opacity: 0; }
+  60% { transform: scale(1.08) rotate(2deg) translateY(-2px); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg) translateY(0); opacity: 1; }
+}
+@keyframes obCloudDrift {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(36px); }
+}
+@keyframes obEagleGlide {
+  0%, 100% { transform: translate(0px, 0px) rotate(-3deg); }
+  50% { transform: translate(42px, -9px) rotate(4deg); }
+}
+
+.ob-animate-cowbell {
+  transform-origin: 50% 8%;
+  animation: obCowbellSwing 3.4s ease-in-out infinite;
+}
+.ob-animate-cowbell-ring {
+  transform-origin: 50% 8%;
+  animation: obCowbellRing 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ob-animate-cowbell-urgent {
+  transform-origin: 50% 8%;
+  animation: obCowbellUrgent 0.42s ease-in-out infinite;
+}
+.ob-animate-maibaum {
+  transform-origin: 50% 100%;
+  animation: obMaibaumSway 5.5s ease-in-out infinite;
+}
+.ob-animate-scene-bloom {
+  animation: obSceneBloom 0.62s var(--ob-ease-emphasized) forwards;
+}
+.ob-animate-card-enter {
+  animation: obCardEnter 0.36s var(--ob-ease-emphasized) forwards;
+}
+.ob-animate-badge-reveal {
+  animation: obBadgeReveal 0.54s var(--ob-ease-spring) forwards;
+}
+.ob-animate-cloud {
+  animation: obCloudDrift 22s ease-in-out infinite;
+}
+.ob-animate-eagle {
+  animation: obEagleGlide 12s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-animate-cowbell,
+  .ob-animate-cowbell-ring,
+  .ob-animate-cowbell-urgent,
+  .ob-animate-maibaum,
+  .ob-animate-scene-bloom,
+  .ob-animate-card-enter,
+  .ob-animate-badge-reveal,
+  .ob-animate-cloud,
+  .ob-animate-eagle {
+    animation: none !important;
+  }
+  .ob-ceramic-btn:hover,
+  .ob-ceramic-btn:active,
+  .ob-btn-tactile:hover,
+  .ob-btn-tactile:active {
+    transform: none !important;
+  }
+}
